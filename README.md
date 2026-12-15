@@ -57,7 +57,7 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 
-$env:OpenAI_Learn = "sk-..."        # your OpenAI API key (environment variable name used by ask.py)
+$env:OpenAI_KEY = "sk-..."        # your OpenAI API key (environment variable name used by ask.py)
 
 python src\ingest.py                # build the database (run once, from the project folder)
 python src\test_bot.py              # run the test suite

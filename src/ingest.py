@@ -2,7 +2,7 @@ from pathlib import Path
 from pypdf import PdfReader
 import chromadb      # [chromadb, installed with pip] The vector database
 
-DOCS_DIR =Path("docs")
+DOCS_DIR = Path(__file__).resolve().parent.parent / "docs"   # __file__ = this script's own location -> up to src -> up to pdf-chatbot -> docs
 
 def read_pdfs(folder):
     """Return one dict per page: which file, which page, and its text."""   # """ = docstring: a built-in description of what the function does
@@ -35,7 +35,7 @@ def chunk_pages(pages):
     return chunks
 
 
-DB_DIR = "db"        # [ours] Folder where the database is saved (already in .gitignore)
+DB_DIR = Path(__file__).resolve().parent.parent / "db"  # [ours] Folder where the database is saved (already in .gitignore)
 
 def store_chunks(chunks):
     """Save the chunks in ChromaDB, which turns each one into an embedding automatically."""
